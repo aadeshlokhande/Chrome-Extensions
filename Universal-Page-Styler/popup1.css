@@ -1,0 +1,395 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Default: Dark Neumorphism */
+:root {
+  --bg: #262930;
+  --shadow-dark: #191b20;
+  --shadow-light: #333740;
+  --text-main: #f1f5f9;
+  --text-label: #cbd5e1;
+  --text-muted: #64748b;
+  --divider: rgba(0, 0, 0, 0.18);
+  --accent: #38bdf8;
+  --accent-green: #34d399;
+  --danger: #f87171;
+}
+
+/* Light Neumorphism Theme */
+body.light-ui {
+  --bg: #e6e9ef;
+  --shadow-dark: #c5c9d2;
+  --shadow-light: #ffffff;
+  --text-main: #1e293b;
+  --text-label: #334155;
+  --text-muted: #64748b;
+  --divider: rgba(0, 0, 0, 0.06);
+  --accent: #0284c7;
+  --accent-green: #10b981;
+  --danger: #ef4444;
+}
+
+html, body {
+  width: 320px;
+  background: var(--bg);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Full-bleed Rounded Rectangle Container */
+.glass-container {
+  width: 100%;
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 
+    inset 4px 4px 10px var(--shadow-light),
+    inset -4px -4px 10px var(--shadow-dark);
+  transition: all 0.25s ease;
+}
+
+.glass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
+}
+
+h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--text-main);
+}
+
+/* 3D UI Mode Toggle Pill */
+.icon-pill {
+  background: var(--bg);
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 
+    3px 3px 7px var(--shadow-dark),
+    -3px -3px 7px var(--shadow-light);
+  transition: all 0.2s ease;
+}
+
+.icon-pill:active {
+  box-shadow: 
+    inset 2px 2px 5px var(--shadow-dark),
+    inset -2px -2px 5px var(--shadow-light);
+}
+
+/* Tactile 3D Reset Pill Button */
+.reset-pill {
+  background: var(--bg);
+  color: var(--danger);
+  border: none;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
+  transition: all 0.2s ease;
+}
+
+.reset-pill:active {
+  box-shadow: 
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
+}
+
+/* Pressed-in (Concave) Scope Bar */
+.scope-bar {
+  display: flex;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 5px;
+  gap: 6px;
+  margin-bottom: 14px;
+  box-shadow: 
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
+}
+
+.scope-btn {
+  flex: 1;
+  padding: 7px 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scope-btn.active {
+  background: var(--bg);
+  color: var(--accent);
+  box-shadow: 
+    3px 3px 7px var(--shadow-dark),
+    -3px -3px 7px var(--shadow-light);
+}
+
+/* Raised 3D Inner Rounded-Rectangle Card */
+.glass-card {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 
+    6px 6px 14px var(--shadow-dark),
+    -6px -6px 14px var(--shadow-light);
+}
+
+.section-label {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.control-col {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+label {
+  font-size: 13px;
+  color: var(--text-label);
+  font-weight: 600;
+}
+
+/* Pressed-in Value Badge */
+.value-badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 
+    inset 2px 2px 5px var(--shadow-dark),
+    inset -2px -2px 5px var(--shadow-light);
+}
+
+/* 3D Neumorphic Toggle Switch */
+.apple-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.apple-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--bg);
+  border-radius: 24px;
+  transition: 0.3s ease;
+  box-shadow: 
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: var(--bg);
+  border-radius: 50%;
+  transition: 0.3s ease;
+  box-shadow: 
+    2px 2px 5px var(--shadow-dark),
+    -2px -2px 5px var(--shadow-light);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+  background: var(--accent-green);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+}
+
+/* Pressed-in Groove Slider + Raised 3D Knob */
+.apple-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  outline: none;
+  box-shadow: 
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
+}
+
+.apple-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 
+    3px 3px 6px var(--shadow-dark),
+    -2px -2px 5px var(--shadow-light);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.apple-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Raised 3D Dropdown */
+.apple-select {
+  background: var(--bg);
+  color: var(--text-main);
+  border: none;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  max-width: 150px;
+  box-shadow: 
+    3px 3px 7px var(--shadow-dark),
+    -3px -3px 7px var(--shadow-light);
+}
+
+.apple-select:focus {
+  box-shadow: 
+    inset 2px 2px 5px var(--shadow-dark),
+    inset -2px -2px 5px var(--shadow-light);
+}
+
+.apple-select option {
+  background: var(--bg);
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+/* Raised 3D Color Swatches */
+.swatches-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch-dot {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  cursor: pointer;
+  box-shadow: 
+    3px 3px 6px var(--shadow-dark),
+    -2px -2px 5px var(--shadow-light);
+  transition: transform 0.15s ease;
+}
+
+.swatch-dot:hover {
+  transform: scale(1.15);
+}
+
+.color-wrapper {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--bg);
+  box-shadow: 
+    3px 3px 6px var(--shadow-dark),
+    -2px -2px 5px var(--shadow-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+input[type="color"] {
+  -webkit-appearance: none;
+  border: none;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  background: none;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+}

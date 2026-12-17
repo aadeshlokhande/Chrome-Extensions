@@ -1,0 +1,20 @@
+Privacy Policy for Smart Text Expander
+
+Last updated: December 17, 2026
+
+Smart Text Expander is committed to protecting your privacy.
+
+1. Data Collection & Storage
+All data created or used within Smart Text Expander—including your text shortcuts, categories, usage statistics, and extension settings—is stored 100% locally on your device using Chrome's built-in storage API (chrome.storage.local). We do not collect, transmit, store, or sell any personal data, browsing history, or typed text to any external server or third party.
+
+2. Clipboard Access
+The extension requests clipboard access solely to support the {{clipboard}} dynamic variable. Your clipboard is read only at the exact moment you trigger a shortcut containing {{clipboard}}, and its contents are never saved or sent anywhere.
+
+3. Website Access
+The extension runs on web pages solely to detect your configured shortcut triggers and replace them with your chosen text snippets. You can disable the extension globally or exclude specific websites at any time in Settings.
+
+4. Changes to This Policy
+If this privacy policy is updated in the future, the revised version will be posted at this URL.
+
+5. Contact
+If you have any questions about this Privacy Policy, please contact the developer through the Chrome Web Store support tab.

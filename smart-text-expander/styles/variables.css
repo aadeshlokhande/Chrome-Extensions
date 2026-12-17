@@ -1,0 +1,104 @@
+/**
+ * Smart Text Expander - Apple Liquid Glass Design Tokens
+ * Supports Light & Dark themes with high contrast, specular edges, and layered translucency.
+ */
+
+:root {
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-spring);
+  --transition-normal: 260ms var(--ease-spring);
+
+  /* Brand Accents (Apple System Colors) */
+  --accent-primary: #007AFF;
+  --accent-primary-hover: #0066D6;
+  --accent-primary-soft: rgba(0, 122, 255, 0.14);
+  --accent-success: #34C759;
+  --accent-success-soft: rgba(52, 199, 89, 0.15);
+  --accent-warning: #FF9F0A;
+  --accent-warning-soft: rgba(255, 159, 10, 0.16);
+  --accent-danger: #FF3B30;
+  --accent-danger-hover: #E02D22;
+  --accent-danger-soft: rgba(255, 59, 48, 0.14);
+
+  /* Light Theme Liquid Glass Surfaces */
+  --bg-canvas: linear-gradient(135deg, #eef3fb 0%, #e4ecf8 45%, #f3eef9 100%);
+  --bg-orb-1: rgba(0, 122, 255, 0.18);
+  --bg-orb-2: rgba(175, 82, 222, 0.15);
+  --bg-orb-3: rgba(52, 199, 89, 0.12);
+
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.84);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.45);
+  --glass-bg-hover: rgba(255, 255, 255, 0.88);
+  --glass-input-bg: rgba(255, 255, 255, 0.72);
+  --glass-modal-bg: rgba(250, 252, 255, 0.88);
+  --glass-backdrop: rgba(15, 23, 42, 0.28);
+
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-border-subtle: rgba(15, 23, 42, 0.08);
+  --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.1), 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  --glass-shadow-lg: 0 24px 56px -12px rgba(15, 23, 42, 0.18), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+
+  --blur-sm: blur(12px) saturate(160%);
+  --blur-md: blur(22px) saturate(180%);
+  --blur-lg: blur(32px) saturate(190%);
+
+  /* Text Tokens (High Readability) */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-tertiary: #64748B;
+  --text-on-accent: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --accent-primary: #0A84FF;
+  --accent-primary-hover: #3399FF;
+  --accent-primary-soft: rgba(10, 132, 255, 0.2);
+  --accent-success: #30D158;
+  --accent-success-soft: rgba(48, 209, 88, 0.2);
+  --accent-warning: #FF9F0A;
+  --accent-warning-soft: rgba(255, 159, 10, 0.2);
+  --accent-danger: #FF453A;
+  --accent-danger-hover: #FF6961;
+  --accent-danger-soft: rgba(255, 69, 58, 0.2);
+
+  /* Dark Theme Liquid Glass Surfaces */
+  --bg-canvas: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #131126 100%);
+  --bg-orb-1: rgba(10, 132, 255, 0.22);
+  --bg-orb-2: rgba(191, 90, 242, 0.18);
+  --bg-orb-3: rgba(48, 209, 88, 0.12);
+
+  --glass-bg: rgba(28, 34, 48, 0.62);
+  --glass-bg-elevated: rgba(36, 44, 62, 0.78);
+  --glass-bg-subtle: rgba(22, 27, 38, 0.48);
+  --glass-bg-hover: rgba(46, 56, 78, 0.78);
+  --glass-input-bg: rgba(15, 20, 32, 0.62);
+  --glass-modal-bg: rgba(24, 30, 44, 0.86);
+  --glass-backdrop: rgba(0, 0, 0, 0.56);
+
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.48), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+  --glass-shadow-lg: 0 28px 64px -12px rgba(0, 0, 0, 0.65), 0 6px 20px -4px rgba(0, 0, 0, 0.4);
+
+  /* Text Tokens */
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-tertiary: #94A3B8;
+  --text-on-accent: #FFFFFF;
+}

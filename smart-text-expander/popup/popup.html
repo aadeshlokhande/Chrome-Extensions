@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Text Expander</title>
+  <link rel="stylesheet" href="../styles/variables.css" />
+  <link rel="stylesheet" href="../styles/liquid-glass.css" />
+  <link rel="stylesheet" href="../styles/popup.css" />
+</head>
+<body>
+  <div class="glass-ambient-bg"></div>
+
+  <div class="popup-shell">
+    <!-- Top Header -->
+    <header class="popup-header glass-panel">
+      <div class="popup-brand">
+        <div class="brand-orb">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="popup-title">Smart Expander</h1>
+          <span class="popup-subtitle" id="triggerModeLabel">Trigger: Space</span>
+        </div>
+      </div>
+
+      <div class="popup-header-actions">
+        <button type="button" class="glass-icon-btn" id="themeCycleBtn" title="Switch Theme (Light / Dark / System)">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <label class="glass-switch" title="Global Extension Enable / Disable">
+          <input type="checkbox" id="globalEnableToggle" checked />
+          <span class="glass-switch-slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Current Website Status Bar -->
+    <section class="site-status-bar glass-card" id="siteStatusBar">
+      <div class="site-info">
+        <span class="status-dot active" id="siteStatusDot"></span>
+        <span class="site-domain" id="currentDomainText">Checking site...</span>
+      </div>
+      <button type="button" class="glass-btn glass-btn-sm" id="toggleSiteBtn" disabled>
+        Pause on Site
+      </button>
+    </section>
+
+    <!-- Search + Quick Add Bar -->
+    <div class="popup-toolbar">
+      <div class="glass-search-wrap popup-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" class="glass-input" id="popupSearchInput" placeholder="Search shortcuts or triggers..." />
+      </div>
+
+      <button type="button" class="glass-btn glass-btn-primary" id="toggleQuickAddBtn" title="Quick Add Shortcut">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"/><path d="M12 5v14"/>
+        </svg>
+        Add
+      </button>
+    </div>
+
+    <!-- Collapsible Quick Add Drawer -->
+    <form class="quick-add-drawer glass-card" id="quickAddDrawer" hidden>
+      <div class="quick-add-row">
+        <input type="text" class="glass-input glass-mono" id="qaTrigger" placeholder="Trigger (e.g. ;mail)" required />
+        <input type="text" class="glass-input" id="qaTitle" placeholder="Title (optional)" />
+      </div>
+      <textarea class="glass-textarea quick-add-textarea" id="qaExpansion" placeholder="Expanded text... supports {{date}}, {{time}}, {{clipboard}}, {{name}}" required></textarea>
+      <div class="popup-var-chips" id="qaVarChips">
+        <button type="button" class="glass-var-chip" data-var="{{date}}">{{date}}</button>
+        <button type="button" class="glass-var-chip" data-var="{{time}}">{{time}}</button>
+        <button type="button" class="glass-var-chip" data-var="{{datetime}}">{{datetime}}</button>
+        <button type="button" class="glass-var-chip" data-var="{{day}}">{{day}}</button>
+        <button type="button" class="glass-var-chip" data-var="{{clipboard}}">{{clipboard}}</button>
+        <button type="button" class="glass-var-chip" data-var="{{name}}">{{name}}</button>
+      </div>
+      <p class="quick-add-error" id="qaError" hidden></p>
+      <div class="quick-add-actions">
+        <button type="button" class="glass-btn glass-btn-sm glass-btn-ghost" id="cancelQuickAddBtn">Cancel</button>
+        <button type="submit" class="glass-btn glass-btn-sm glass-btn-primary">Save Shortcut</button>
+      </div>
+    </form>
+
+    <!-- Filter Pills -->
+    <div class="popup-filter-tabs">
+      <button type="button" class="filter-pill active" data-filter="all" id="tabAll">All (<span id="countAll">0</span>)</button>
+      <button type="button" class="filter-pill" data-filter="favorites" id="tabFav">Favorites (<span id="countFav">0</span>)</button>
+    </div>
+
+    <!-- Shortcuts List -->
+    <main class="popup-list" id="popupShortcutsList">
+      <!-- Populated dynamically -->
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="popup-footer">
+      <button type="button" class="glass-btn popup-dashboard-btn" id="openDashboardBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+        </svg>
+        Open Full Dashboard
+      </button>
+    </footer>
+  </div>
+
+  <div class="glass-toast-container" id="popupToastContainer"></div>
+
+  <script src="../core/constants.js"></script>
+  <script src="../core/storage.js"></script>
+  <script src="../core/validator.js"></script>
+  <script src="../core/theme-manager.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

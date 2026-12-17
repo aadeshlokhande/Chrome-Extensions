@@ -1,0 +1,380 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Default: Raw Indigo Denim (Dark) */
+:root {
+  --bg: #182433;
+  --card-bg: #203044;
+  --inset-bg: #111a24;
+  --stitch: #d99b26;         /* Golden-Copper Jeans Thread */
+  --stitch-soft: rgba(217, 155, 38, 0.45);
+  --text-main: #f3f6fa;
+  --text-label: #d4e0ed;
+  --text-muted: #849bb3;
+  --accent: #f0b443;
+  --accent-green: #38b2ac;
+  --danger: #e05252;
+  --weave: rgba(255, 255, 255, 0.03);
+}
+
+/* Toggle: Washed Light Blue Denim */
+body.light-ui {
+  --bg: #d9e4f0;
+  --card-bg: #e8eff7;
+  --inset-bg: #c4d3e3;
+  --stitch: #27496d;         /* Navy Denim Thread */
+  --stitch-soft: rgba(39, 73, 109, 0.4);
+  --text-main: #14283c;
+  --text-label: #233e59;
+  --text-muted: #58728c;
+  --accent: #c27803;
+  --accent-green: #1d7874;
+  --danger: #c53030;
+  --weave: rgba(20, 40, 60, 0.04);
+}
+
+html, body {
+  width: 320px;
+  background: var(--bg);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Woven Denim Twill Texture + Outer Stitched Seam */
+.glass-container {
+  width: 100%;
+  background-color: var(--bg);
+  background-image: 
+    repeating-linear-gradient(45deg, var(--weave) 0px, var(--weave) 2px, transparent 2px, transparent 6px),
+    repeating-linear-gradient(-45deg, var(--weave) 0px, var(--weave) 2px, transparent 2px, transparent 6px);
+  border-radius: 16px;
+  padding: 15px;
+  border: 2px dashed var(--stitch);
+  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s ease;
+}
+
+/* Header */
+.glass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed var(--stitch-soft);
+}
+
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Metallic Jeans Rivet Dot */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffe08a, var(--stitch));
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+/* Stitched Day/Night Denim Button */
+.icon-pill {
+  background: var(--card-bg);
+  border: 1.5px dashed var(--stitch);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease;
+}
+
+.icon-pill:hover {
+  transform: scale(1.08);
+}
+
+/* Leather Patch Style Reset Pill */
+.reset-pill {
+  background: #7c3f26;
+  color: #fdf6ec;
+  border: 1.5px dashed #e6b88a;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.reset-pill:hover {
+  background: #964b2d;
+  transform: scale(1.03);
+}
+
+/* Denim Waistband Scope Bar */
+.scope-bar {
+  display: flex;
+  background: var(--inset-bg);
+  border: 1.5px dashed var(--stitch-soft);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 5px;
+  margin-bottom: 13px;
+}
+
+.scope-btn {
+  flex: 1;
+  padding: 6px 0;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scope-btn.active {
+  background: var(--card-bg);
+  color: var(--accent);
+  border: 1.5px dashed var(--stitch);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Denim Pocket Card with Double-Stitch Border */
+.glass-card {
+  background-color: var(--card-bg);
+  background-image: repeating-linear-gradient(45deg, var(--weave) 0px, var(--weave) 2px, transparent 2px, transparent 6px);
+  border: 1.5px dashed var(--stitch);
+  border-radius: 14px;
+  padding: 13px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.section-label {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--stitch-soft);
+}
+
+.control-col {
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--stitch-soft);
+}
+
+.row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+label {
+  font-size: 13px;
+  color: var(--text-label);
+  font-weight: 600;
+}
+
+/* Stitched Size Tag Badge */
+.value-badge {
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--inset-bg);
+  border: 1px dashed var(--stitch);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Jeans Button Toggle Switch */
+.apple-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.apple-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--inset-bg);
+  border: 1.5px dashed var(--stitch-soft);
+  border-radius: 24px;
+  transition: 0.25s ease;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 2.5px;
+  background: radial-gradient(circle at 35% 35%, #f5d076, var(--stitch));
+  border-radius: 50%;
+  transition: 0.25s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+input:checked + .slider {
+  background: var(--accent-green);
+  border-color: var(--stitch);
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* Stitched Seam Range Slider */
+.apple-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--inset-bg);
+  border: 1px dashed var(--stitch-soft);
+  outline: none;
+}
+
+.apple-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe08a, var(--stitch));
+  border: 2px solid var(--card-bg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.apple-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Denim Dropdown */
+.apple-select {
+  background: var(--inset-bg);
+  color: var(--text-main);
+  border: 1.5px dashed var(--stitch-soft);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  max-width: 150px;
+}
+
+.apple-select:focus {
+  border-color: var(--stitch);
+}
+
+.apple-select option {
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+/* Metal Rivet Color Swatches */
+.swatches-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch-dot {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--stitch);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.swatch-dot:hover {
+  transform: scale(1.15);
+}
+
+.color-wrapper {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px dashed var(--stitch);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+input[type="color"] {
+  -webkit-appearance: none;
+  border: none;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  background: none;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+}

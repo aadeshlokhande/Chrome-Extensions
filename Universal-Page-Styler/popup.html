@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neumorphic Page Styler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="glass-container">
+    <header class="glass-header">
+      <div class="title-group">
+        <span class="dot"></span>
+        <h1>Page Styler</h1>
+      </div>
+      <div class="header-actions">
+        <button id="uiModeBtn" class="icon-pill" title="Switch Popup Light/Dark UI">☀️</button>
+        <button id="resetBtn" class="reset-pill" title="Reset Settings">Reset</button>
+      </div>
+    </header>
+
+    <!-- Scope Switcher: All Sites vs This Site -->
+    <div class="scope-bar">
+      <button id="scopeGlobalBtn" class="scope-btn active">All Sites</button>
+      <button id="scopeSiteBtn" class="scope-btn">This Site</button>
+    </div>
+
+    <!-- Typography Controls -->
+    <div class="glass-card">
+      <span class="section-label">Typography</span>
+
+      <!-- Bold Switch -->
+      <div class="control-row">
+        <label for="boldToggle">Bold Text</label>
+        <label class="apple-switch">
+          <input type="checkbox" id="boldToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Font Size Slider -->
+      <div class="control-col">
+        <div class="row-top">
+          <label for="fontSize">Font Size</label>
+          <span id="fontSizeVal" class="value-badge">Default</span>
+        </div>
+        <input type="range" id="fontSize" min="12" max="32" value="16" class="apple-range">
+      </div>
+
+      <!-- Font Family Dropdown with Live Preview -->
+      <div class="control-row">
+        <label for="fontFamily">Font Style</label>
+        <select id="fontFamily" class="apple-select">
+          <option value="">Default</option>
+          <option value="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif" style="font-family: -apple-system, sans-serif;">SF Pro / System</option>
+          <option value="Arial, Helvetica, sans-serif" style="font-family: Arial, sans-serif;">Arial</option>
+          <option value="'Arial Black', Gadget, sans-serif" style="font-family: 'Arial Black', sans-serif;">Arial Black</option>
+          <option value="'Bahnschrift', 'DIN Alternate', sans-serif" style="font-family: Bahnschrift, sans-serif;">Bahnschrift</option>
+          <option value="'Book Antiqua', Palatino, serif" style="font-family: 'Book Antiqua', serif;">Book Antiqua</option>
+          <option value="'Calibri', 'Segoe UI', sans-serif" style="font-family: Calibri, sans-serif;">Calibri</option>
+          <option value="'Cambria', Georgia, serif" style="font-family: Cambria, serif;">Cambria</option>
+          <option value="'Candara', sans-serif" style="font-family: Candara, sans-serif;">Candara</option>
+          <option value="'Century Gothic', Futura, sans-serif" style="font-family: 'Century Gothic', sans-serif;">Century Gothic</option>
+          <option value="'Comic Sans MS', 'Chalkboard SE', cursive" style="font-family: 'Comic Sans MS', cursive;">Comic Sans MS</option>
+          <option value="'Consolas', 'SF Mono', monospace" style="font-family: Consolas, monospace;">Consolas</option>
+          <option value="'Constantia', Georgia, serif" style="font-family: Constantia, serif;">Constantia</option>
+          <option value="'Corbel', sans-serif" style="font-family: Corbel, sans-serif;">Corbel</option>
+          <option value="'Courier New', Courier, monospace" style="font-family: 'Courier New', monospace;">Courier New</option>
+          <option value="'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif" style="font-family: 'Franklin Gothic Medium', sans-serif;">Franklin Gothic</option>
+          <option value="'Garamond', Baskerville, serif" style="font-family: Garamond, serif;">Garamond</option>
+          <option value="'Georgia', serif" style="font-family: Georgia, serif;">Georgia</option>
+          <option value="'Gill Sans', 'Gill Sans MT', Calibri, sans-serif" style="font-family: 'Gill Sans', sans-serif;">Gill Sans</option>
+          <option value="'Helvetica Neue', Helvetica, Arial, sans-serif" style="font-family: 'Helvetica Neue', sans-serif;">Helvetica Neue</option>
+          <option value="'Impact', Charcoal, sans-serif" style="font-family: Impact, sans-serif;">Impact</option>
+          <option value="'Lucida Console', Monaco, monospace" style="font-family: 'Lucida Console', monospace;">Lucida Console</option>
+          <option value="'Lucida Sans Unicode', 'Lucida Grande', sans-serif" style="font-family: 'Lucida Sans Unicode', sans-serif;">Lucida Sans</option>
+          <option value="'Palatino Linotype', Palatino, serif" style="font-family: 'Palatino Linotype', serif;">Palatino Linotype</option>
+          <option value="'Segoe UI', Tahoma, Geneva, sans-serif" style="font-family: 'Segoe UI', sans-serif;">Segoe UI</option>
+          <option value="'Tahoma', Geneva, sans-serif" style="font-family: Tahoma, sans-serif;">Tahoma</option>
+          <option value="'Times New Roman', Times, serif" style="font-family: 'Times New Roman', serif;">Times New Roman</option>
+          <option value="'Trebuchet MS', sans-serif" style="font-family: 'Trebuchet MS', sans-serif;">Trebuchet MS</option>
+          <option value="'Verdana', Geneva, sans-serif" style="font-family: Verdana, sans-serif;">Verdana</option>
+        </select>
+      </div>
+
+      <!-- Text Color Swatches + Custom Picker -->
+      <div class="control-col" style="border-bottom: none; padding-bottom: 2px;">
+        <div class="row-top">
+          <label>Text Color</label>
+          <div class="swatches-group">
+            <button class="swatch-dot" data-color="#000000" style="background: #000000;" title="Pure Black"></button>
+            <button class="swatch-dot" data-color="#ffffff" style="background: #ffffff;" title="Pure White"></button>
+            <button class="swatch-dot" data-color="#64d2ff" style="background: #64d2ff;" title="Sky Blue"></button>
+            <button class="swatch-dot" data-color="#30d158" style="background: #30d158;" title="Mint Green"></button>
+            <div class="color-wrapper" title="Custom Color">
+              <input type="color" id="textColor" value="#f5f5f7">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

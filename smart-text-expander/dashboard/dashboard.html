@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Text Expander — Dashboard</title>
+  <link rel="stylesheet" href="../styles/variables.css" />
+  <link rel="stylesheet" href="../styles/liquid-glass.css" />
+  <link rel="stylesheet" href="../styles/dashboard.css" />
+</head>
+<body>
+  <div class="glass-ambient-bg"></div>
+
+  <div class="app-layout">
+    <!-- Left Liquid Glass Sidebar -->
+    <aside class="sidebar glass-panel">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-title">Smart Expander</div>
+          <div class="sidebar-version">Liquid Glass v1.0</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-item active" data-view="overview">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          Dashboard
+        </button>
+
+        <button type="button" class="nav-item" data-view="shortcuts">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          Shortcuts
+          <span class="nav-count" id="navShortcutsCount">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="categories">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/>
+          </svg>
+          Categories
+          <span class="nav-count" id="navCategoriesCount">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          Settings
+        </button>
+      </nav>
+
+      <!-- Sidebar Global Status Card -->
+      <div class="sidebar-status glass-card">
+        <div class="sidebar-status-row">
+          <div>
+            <div class="status-label">Text Expansion</div>
+            <div class="status-sub" id="sidebarStatusSub">Active across sites</div>
+          </div>
+          <label class="glass-switch">
+            <input type="checkbox" id="sidebarGlobalToggle" checked />
+            <span class="glass-switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="theme-segmented" role="group" aria-label="Theme Switcher">
+          <button type="button" class="theme-seg-btn" data-theme-val="light">Light</button>
+          <button type="button" class="theme-seg-btn" data-theme-val="dark">Dark</button>
+          <button type="button" class="theme-seg-btn active" data-theme-val="system">System</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- =================================================================
+           VIEW 1: DASHBOARD OVERVIEW
+           ================================================================= -->
+      <section class="view-section active" id="view-overview">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Overview of your shortcuts, activity, and dynamic variables.</p>
+          </div>
+          <button type="button" class="glass-btn glass-btn-primary" id="dashQuickAddBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="M12 5v14"/>
+            </svg>
+            Quick Add Shortcut
+          </button>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card glass-panel">
+            <div class="stat-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value" id="statTotalShortcuts">0</div>
+              <div class="stat-label">Total Shortcuts</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-panel">
+            <div class="stat-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value" id="statActiveShortcuts">0</div>
+              <div class="stat-label">Active Shortcuts</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-panel">
+            <div class="stat-icon amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value" id="statFavoriteShortcuts">0</div>
+              <div class="stat-label">Favorites</div>
+            </div>
+          </div>
+
+          <div class="stat-card glass-panel">
+            <div class="stat-icon purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value" id="statTotalExpansions">0</div>
+              <div class="stat-label">Total Expansions</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Search -->
+        <div class="dash-search-panel glass-panel">
+          <div class="glass-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" class="glass-input" id="dashSearchInput" placeholder="Search across all shortcuts by trigger, title, or expanded text..." />
+          </div>
+          <div class="dash-search-results" id="dashSearchResults" hidden></div>
+        </div>
+
+        <!-- Two-Column Lists: Most Used & Recently Added -->
+        <div class="overview-columns">
+          <div class="glass-panel overview-box">
+            <div class="box-header">
+              <h2 class="box-title">Most-Used Shortcuts</h2>
+              <button type="button" class="glass-btn glass-btn-sm glass-btn-ghost" data-jump-view="shortcuts">View All</button>
+            </div>
+            <div class="mini-shortcut-list" id="mostUsedList"></div>
+          </div>
+
+          <div class="glass-panel overview-box">
+            <div class="box-header">
+              <h2 class="box-title">Recently Added</h2>
+              <button type="button" class="glass-btn glass-btn-sm glass-btn-ghost" data-jump-view="shortcuts">Manage</button>
+            </div>
+            <div class="mini-shortcut-list" id="recentlyAddedList"></div>
+          </div>
+        </div>
+
+        <!-- Supported Dynamic Variables Reference Card -->
+        <div class="glass-panel overview-box">
+          <div class="box-header">
+            <div>
+              <h2 class="box-title">Supported Dynamic Variables</h2>
+              <p class="setting-desc">Click any variable token to copy and paste it into your shortcut's expanded text.</p>
+            </div>
+            <span class="glass-badge">Built-in & Custom</span>
+          </div>
+
+          <div class="variables-ref-grid" id="supportedVariablesGrid">
+            <div class="var-ref-item glass-card glass-card-interactive" data-copy-var="{{date}}" title="Click to copy {{date}}">
+              <div class="var-ref-top">
+                <span class="glass-trigger-pill">{{date}}</span>
+                <span class="var-ref-tag">Auto</span>
+              </div>
+              <div class="var-ref-desc">Inserts today's current date (e.g., Dec 16, 2026)</div>
+            </div>
+
+            <div class="var-ref-item glass-card glass-card-interactive" data-copy-var="{{time}}" title="Click to copy {{time}}">
+              <div class="var-ref-top">
+                <span class="glass-trigger-pill">{{time}}</span>
+                <span class="var-ref-tag">Auto</span>
+              </div>
+              <div class="var-ref-desc">Inserts the current local time (e.g., 02:28 AM)</div>
+            </div>
+
+            <div class="var-ref-item glass-card glass-card-interactive" data-copy-var="{{datetime}}" title="Click to copy {{datetime}}">
+              <div class="var-ref-top">
+                <span class="glass-trigger-pill">{{datetime}}</span>
+                <span class="var-ref-tag">Auto</span>
+              </div>
+              <div class="var-ref-desc">Inserts combined current date and time</div>
+            </div>
+
+            <div class="var-ref-item glass-card glass-card-interactive" data-copy-var="{{day}}" title="Click to copy {{day}}">
+              <div class="var-ref-top">
+                <span class="glass-trigger-pill">{{day}}</span>
+                <span class="var-ref-tag">Auto</span>
+              </div>
+              <div class="var-ref-desc">Inserts the current day of the week (e.g., Wednesday)</div>
+            </div>
+
+            <div class="var-ref-item glass-card glass-card-interactive" data-copy-var="{{clipboard}}" title="Click to copy {{clipboard}}">
+              <div class="var-ref-top">
+                <span class="glass-trigger-pill">{{clipboard}}</span>
+                <span class="var-ref-tag">Auto</span>
+              </div>
+              <div class="var-ref-desc">Pastes your currently copied clipboard text</div>
+            </div>
+
+            <div class="var-ref-item glass-card glass-card-interactive" data-copy-var="{{name}}" title="Click to copy {{name}}">
+              <div class="var-ref-top">
+                <span class="glass-trigger-pill">{{custom_name}}</span>
+                <span class="var-ref-tag custom">Prompt</span>
+              </div>
+              <div class="var-ref-desc">Any custom placeholder (e.g. {{name}}, {{company}}) opens a prompt on expansion</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 2: SHORTCUTS MANAGEMENT (FULL CRUD)
+           ================================================================= -->
+      <section class="view-section" id="view-shortcuts">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Shortcuts</h1>
+            <p class="page-subtitle">Create, organize, search, and customize your text snippets.</p>
+          </div>
+          <button type="button" class="glass-btn glass-btn-primary" id="newShortcutBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="M12 5v14"/>
+            </svg>
+            New Shortcut
+          </button>
+        </header>
+
+        <!-- Controls Toolbar -->
+        <div class="shortcuts-controls glass-panel">
+          <div class="glass-search-wrap control-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" class="glass-input" id="scSearchInput" placeholder="Filter by trigger, title, or text..." />
+          </div>
+
+          <select class="glass-select control-select" id="scCategoryFilter" aria-label="Filter by Category">
+            <option value="all">All Categories</option>
+          </select>
+
+          <select class="glass-select control-select" id="scStatusFilter" aria-label="Filter by Status">
+            <option value="all">All Status</option>
+            <option value="active">Active Only</option>
+            <option value="disabled">Disabled Only</option>
+            <option value="favorites">Favorites Only</option>
+          </select>
+
+          <select class="glass-select control-select" id="scSortSelect" aria-label="Sort Shortcuts">
+            <option value="recent">Sort: Recently Added</option>
+            <option value="name">Sort: Trigger / Name (A-Z)</option>
+            <option value="most_used">Sort: Most Used</option>
+          </select>
+        </div>
+
+        <!-- Shortcuts Cards Grid -->
+        <div class="shortcuts-grid" id="shortcutsGrid"></div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 3: CATEGORIES MANAGEMENT
+           ================================================================= -->
+      <section class="view-section" id="view-categories">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Categories</h1>
+            <p class="page-subtitle">Group your shortcuts by workflow, team, or context.</p>
+          </div>
+        </header>
+
+        <form class="category-create-bar glass-panel" id="addCategoryForm">
+          <input type="text" class="glass-input" id="newCategoryName" placeholder="New category name (e.g. Support, Coding, Social)..." required />
+          <div class="color-picker-group" id="categoryColorPicker" aria-label="Choose Category Color">
+            <button type="button" class="color-dot selected" data-color="#007AFF" style="background:#007AFF"></button>
+            <button type="button" class="color-dot" data-color="#34C759" style="background:#34C759"></button>
+            <button type="button" class="color-dot" data-color="#AF52DE" style="background:#AF52DE"></button>
+            <button type="button" class="color-dot" data-color="#FF9F0A" style="background:#FF9F0A"></button>
+            <button type="button" class="color-dot" data-color="#FF3B30" style="background:#FF3B30"></button>
+            <button type="button" class="color-dot" data-color="#5AC8FA" style="background:#5AC8FA"></button>
+          </div>
+          <button type="submit" class="glass-btn glass-btn-primary">Create Category</button>
+        </form>
+
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 4: SETTINGS, EXCLUSIONS & BACKUP
+           ================================================================= -->
+      <section class="view-section" id="view-settings">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Settings</h1>
+            <p class="page-subtitle">Configure expansion behavior, website restrictions, appearance, and backups.</p>
+          </div>
+        </header>
+
+        <div class="settings-stack">
+          <!-- General & Expansion Preferences -->
+          <div class="glass-panel settings-card">
+            <h2 class="settings-section-title">Expansion Engine</h2>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Global Text Expansion</div>
+                <div class="setting-desc">Master toggle to enable or pause shortcut expansion across all sites.</div>
+              </div>
+              <label class="glass-switch">
+                <input type="checkbox" id="setGlobalEnabled" />
+                <span class="glass-switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Expansion Trigger Key</div>
+                <div class="setting-desc">Choose how shortcuts expand after you finish typing the trigger.</div>
+              </div>
+              <select class="glass-select setting-control" id="setTriggerMode">
+                <option value="space">Space Key (Recommended)</option>
+                <option value="enter">Enter / Return Key</option>
+                <option value="tab">Tab Key</option>
+                <option value="auto">Automatic (Immediate)</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Case-Sensitive Matching</div>
+                <div class="setting-desc">Require exact uppercase/lowercase match for shortcut triggers.</div>
+              </div>
+              <label class="glass-switch">
+                <input type="checkbox" id="setCaseSensitive" />
+                <span class="glass-switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Expansion Confirmation Toast</div>
+                <div class="setting-desc">Display a subtle Liquid Glass pill notification when a shortcut expands.</div>
+              </div>
+              <label class="glass-switch">
+                <input type="checkbox" id="setShowNotification" />
+                <span class="glass-switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Appearance Theme</div>
+                <div class="setting-desc">Synchronize Liquid Glass Light or Dark mode across all extension views.</div>
+              </div>
+              <select class="glass-select setting-control" id="setThemeMode">
+                <option value="system">System Default</option>
+                <option value="light">Light Glass</option>
+                <option value="dark">Dark Glass</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Website Restrictions -->
+          <div class="glass-panel settings-card">
+            <h2 class="settings-section-title">Website Restrictions (Exclusion List)</h2>
+            <p class="setting-desc" style="margin-bottom: 12px;">
+              Disable text expansion on specific domains (e.g., password managers, banking portals, or web IDEs).
+            </p>
+
+            <form class="exclusion-form" id="addExclusionForm">
+              <input type="text" class="glass-input" id="exclusionDomainInput" placeholder="Enter domain (e.g. github.com or bank.example.com)" required />
+              <button type="submit" class="glass-btn glass-btn-primary">Exclude Website</button>
+            </form>
+
+            <div class="exclusion-tags" id="exclusionTagsList"></div>
+          </div>
+
+          <!-- Data Management: Import / Export & Reset -->
+          <div class="glass-panel settings-card">
+            <h2 class="settings-section-title">Data Management & Backup</h2>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Export Backup (JSON)</div>
+                <div class="setting-desc">Download all shortcuts, categories, and settings as a portable JSON file.</div>
+              </div>
+              <button type="button" class="glass-btn" id="exportJsonBtn">Export JSON</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Import Shortcuts (JSON)</div>
+                <div class="setting-desc">Restore or merge shortcuts from a JSON backup with duplicate protection.</div>
+              </div>
+              <div>
+                <input type="file" id="importJsonFileInput" accept=".json,application/json" hidden />
+                <button type="button" class="glass-btn" id="importJsonBtn">Import JSON</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">Reset Settings to Default</div>
+                <div class="setting-desc">Restore trigger, theme, and website restrictions without deleting your shortcuts.</div>
+              </div>
+              <button type="button" class="glass-btn glass-btn-danger" id="resetSettingsBtn">Reset Settings</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: ADD / EDIT SHORTCUT
+       ===================================================================== -->
+  <div class="glass-modal-overlay" id="shortcutModalOverlay">
+    <div class="glass-modal" role="dialog" aria-modal="true" aria-labelledby="shortcutModalTitle">
+      <div class="glass-modal-header">
+        <h2 class="glass-modal-title" id="shortcutModalTitle">New Shortcut</h2>
+        <button type="button" class="glass-icon-btn" id="closeShortcutModalBtn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="shortcutModalForm" class="modal-form-stack">
+        <input type="hidden" id="modalShortcutId" />
+
+        <div class="modal-two-col">
+          <div class="glass-field">
+            <label class="glass-label" for="modalTriggerInput">Shortcut Trigger *</label>
+            <input type="text" class="glass-input glass-mono" id="modalTriggerInput" placeholder="e.g. ;email" required />
+          </div>
+
+          <div class="glass-field">
+            <label class="glass-label" for="modalTitleInput">Shortcut Title</label>
+            <input type="text" class="glass-input" id="modalTitleInput" placeholder="e.g. Work Email Signature" />
+          </div>
+        </div>
+
+        <div class="modal-two-col">
+          <div class="glass-field">
+            <label class="glass-label" for="modalCategorySelect">Category</label>
+            <select class="glass-select" id="modalCategorySelect"></select>
+          </div>
+
+          <div class="glass-field modal-toggles-box">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="modalEnabledCheck" checked />
+              <span>Enabled</span>
+            </label>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="modalFavoriteCheck" />
+              <span>Mark as Favorite</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="glass-field">
+          <div class="label-with-hint">
+            <label class="glass-label" for="modalExpansionInput">Expanded Text *</label>
+            <span class="field-hint">Supports multiline, emojis & {{custom}} vars</span>
+          </div>
+          <textarea class="glass-textarea" id="modalExpansionInput" rows="5" placeholder="Hello {{name}},
+Today is {{day}}, {{date}}." required></textarea>
+
+          <div class="variable-chips-bar" id="modalVariableChips">
+            <span class="chips-label">Insert variable:</span>
+            <button type="button" class="glass-var-chip" data-var="{{date}}">{{date}}</button>
+            <button type="button" class="glass-var-chip" data-var="{{time}}">{{time}}</button>
+            <button type="button" class="glass-var-chip" data-var="{{datetime}}">{{datetime}}</button>
+            <button type="button" class="glass-var-chip" data-var="{{day}}">{{day}}</button>
+            <button type="button" class="glass-var-chip" data-var="{{clipboard}}">{{clipboard}}</button>
+            <button type="button" class="glass-var-chip" data-var="{{name}}">{{name}}</button>
+          </div>
+        </div>
+
+        <div class="form-error-banner" id="modalFormError" hidden></div>
+
+        <div class="glass-modal-footer">
+          <button type="button" class="glass-btn" id="cancelShortcutModalBtn">Cancel</button>
+          <button type="submit" class="glass-btn glass-btn-primary" id="saveShortcutModalBtn">Save Shortcut</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: CONFIRMATION DIALOG (DELETE / IMPORT OVERWRITE / RESET)
+       ===================================================================== -->
+  <div class="glass-modal-overlay" id="confirmModalOverlay">
+    <div class="glass-modal" style="max-width: 430px;" role="dialog" aria-modal="true">
+      <div class="glass-modal-header">
+        <h2 class="glass-modal-title" id="confirmModalTitle">Confirm Action</h2>
+      </div>
+      <p class="confirm-modal-body" id="confirmModalMessage"></p>
+      <div class="glass-modal-footer" id="confirmModalActions">
+        <button type="button" class="glass-btn" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="glass-btn glass-btn-danger" id="confirmPrimaryBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-toast-container" id="dashboardToastContainer"></div>
+
+  <script src="../core/constants.js"></script>
+  <script src="../core/storage.js"></script>
+  <script src="../core/validator.js"></script>
+  <script src="../core/theme-manager.js"></script>
+  <script src="shortcuts-ui.js"></script>
+  <script src="categories-ui.js"></script>
+  <script src="settings-ui.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

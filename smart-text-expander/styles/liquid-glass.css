@@ -1,0 +1,528 @@
+/**
+ * Smart Text Expander - Shared Apple Liquid Glass Components
+ * Consistent styling across Popup, Dashboard, Settings, Modals, Inputs & Controls.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  transition: background var(--transition-normal), color var(--transition-normal);
+}
+
+/* Ambient Liquid Orbs for Depth */
+.glass-ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.glass-ambient-bg::before,
+.glass-ambient-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.glass-ambient-bg::before {
+  width: 380px;
+  height: 380px;
+  top: -100px;
+  left: -80px;
+  background: var(--bg-orb-1);
+}
+
+.glass-ambient-bg::after {
+  width: 420px;
+  height: 420px;
+  bottom: -120px;
+  right: -80px;
+  background: var(--bg-orb-2);
+}
+
+/* =========================================================================
+   GLASS SURFACES & CARDS
+   ========================================================================= */
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.glass-card-interactive:hover {
+  background: var(--glass-bg-hover);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   BUTTONS
+   ========================================================================= */
+
+.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1;
+  color: var(--text-primary);
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: var(--glass-specular);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.glass-btn:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+  transform: translateY(-1px);
+}
+
+.glass-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.glass-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.glass-btn-primary {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px -4px rgba(0, 122, 255, 0.45);
+}
+
+.glass-btn-primary:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+}
+
+.glass-btn-danger {
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger);
+  border-color: rgba(255, 59, 48, 0.25);
+}
+
+.glass-btn-danger:hover:not(:disabled) {
+  background: var(--accent-danger);
+  color: #FFFFFF;
+}
+
+.glass-btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.glass-btn-ghost:hover:not(:disabled) {
+  background: var(--glass-bg-subtle);
+}
+
+.glass-btn-sm {
+  padding: 6px 11px;
+  font-size: 12.5px;
+  border-radius: var(--radius-xs);
+}
+
+.glass-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.glass-icon-btn:hover {
+  background: var(--glass-bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--glass-border-subtle);
+  box-shadow: var(--glass-specular);
+}
+
+.glass-icon-btn.danger:hover {
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger);
+}
+
+.glass-icon-btn.favorite.active {
+  color: #FF9F0A;
+}
+
+/* =========================================================================
+   FORM INPUTS, TEXTAREAS & SELECTS
+   ========================================================================= */
+
+.glass-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.glass-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+.glass-input,
+.glass-textarea,
+.glass-select {
+  width: 100%;
+  padding: 10px 13px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--text-primary);
+  background: var(--glass-input-bg);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.glass-input::placeholder,
+.glass-textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.glass-input:focus,
+.glass-textarea:focus,
+.glass-select:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+  background: var(--glass-bg-elevated);
+}
+
+.glass-textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.55;
+}
+
+.glass-mono {
+  font-family: var(--font-mono);
+}
+
+/* Search Input Wrapper */
+.glass-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.glass-search-wrap svg {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+.glass-search-wrap .glass-input {
+  padding-left: 36px;
+}
+
+/* =========================================================================
+   APPLE-STYLE SWITCH TOGGLE
+   ========================================================================= */
+
+.glass-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 26px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.glass-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.glass-switch-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(120, 120, 128, 0.28);
+  border: 1px solid var(--glass-border-subtle);
+  transition: background var(--transition-fast);
+}
+
+.glass-switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform var(--transition-fast);
+}
+
+.glass-switch input:checked + .glass-switch-slider {
+  background: var(--accent-success);
+}
+
+.glass-switch input:checked + .glass-switch-slider::before {
+  transform: translateX(18px);
+}
+
+.glass-switch.sm {
+  width: 36px;
+  height: 21px;
+}
+
+.glass-switch.sm .glass-switch-slider::before {
+  width: 15px;
+  height: 15px;
+}
+
+.glass-switch.sm input:checked + .glass-switch-slider::before {
+  transform: translateX(15px);
+}
+
+/* =========================================================================
+   BADGES & PILLS
+   ========================================================================= */
+
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--glass-border-subtle);
+  color: var(--text-secondary);
+}
+
+.glass-trigger-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  border: 1px solid rgba(0, 122, 255, 0.22);
+  border-radius: var(--radius-xs);
+}
+
+.glass-var-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: var(--glass-specular);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.glass-var-chip:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   LIQUID GLASS MODAL DIALOG
+   ========================================================================= */
+
+.glass-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--glass-backdrop);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.glass-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.glass-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--glass-modal-bg);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow-lg);
+  border-radius: var(--radius-xl);
+  transform: scale(0.95) translateY(8px);
+  transition: transform var(--transition-normal);
+}
+
+.glass-modal-overlay.open .glass-modal {
+  transform: scale(1) translateY(0);
+}
+
+.glass-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.glass-modal-title {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.glass-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-border-subtle);
+}
+
+/* =========================================================================
+   TOAST NOTIFICATIONS
+   ========================================================================= */
+
+.glass-toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.glass-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-primary);
+  background: var(--glass-modal-bg);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow-lg);
+  border-radius: var(--radius-pill);
+  pointer-events: auto;
+  animation: toastSlideIn 240ms var(--ease-spring) forwards;
+}
+
+.glass-toast.success {
+  border-color: rgba(52, 199, 89, 0.45);
+}
+
+.glass-toast.error {
+  border-color: rgba(255, 59, 48, 0.45);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Custom Subtle Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.28);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.45);
+}
